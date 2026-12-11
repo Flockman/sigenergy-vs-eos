@@ -114,6 +114,37 @@ Bitte lest die Zahlen mit diesen Einschränkungen. Das ist genau die Stelle, an 
 4. Mehr herausholen würde bei mir vor allem mehr Sonnenfläche, nicht eine schlauere Steuerung.
 5. Ein Schattentest kostet nichts und nimmt die Unsicherheit: erst mitrechnen lassen, dann entscheiden.
 
+## Die Daten zum Selberrechnen
+
+Das Schönste an so einem Vergleich sind die Daten. Darum liegen hier zwölf Monate Stundenwerte aus meinem Haus:
+
+[`daten/stundenwerte_2025-12_bis_2026-11.csv`](daten/stundenwerte_2025-12_bis_2026-11.csv) · 8.759 Stunden · 01.12.2025 bis 30.11.2026
+
+Jahressummen: 8.773 kWh Sonne, 18.964 kWh Verbrauch, 12.151 kWh Netzbezug, 1.724 kWh Einspeisung.
+
+| Spalte | Bedeutung |
+|---|---|
+| `zeit_utc`, `zeit_lokal` | Beginn der Stunde (UTC und Wien) |
+| `pv_kwh` | Sonnenstrom |
+| `netzbezug_kwh`, `einspeisung_kwh` | am Netzanschluss gemessen |
+| `akku_laden_kwh`, `akku_entladen_kwh` | Speicher, gleichstromseitig gemessen (Wandlerverluste stecken im Verbrauch) |
+| `akku_stand_prozent` | Ladestand, Mittel der Stunde |
+| `verbrauch_kwh` | gerechnet: Sonne + Netzbezug + Entladen − Einspeisung − Laden. Enthält Wärmepumpe und Wallbox |
+| `boersenpreis_eur_kwh` | Day-Ahead-Preis Österreich, netto |
+| `bezugspreis_eur_kwh` | was mich eine kWh aus dem Netz kostet (brutto, mit Aufschlag, Netz, Abgaben) |
+| `einspeisepreis_eur_kwh` | was ich für eine kWh bekomme (80 % vom Börsenpreis) |
+| `wp_heizen_kwh`, `wp_warmwasser_kwh` | Strom der Wärmepumpe, ab Ende Juni 2026 |
+| `wallbox_kwh` | Autoladen, ab September 2026 |
+
+Hinweise:
+* Leere Felder heißen „kein Messwert“, nicht null. Bei 171 Stunden fehlt der Preis (vor allem Dezember 2025).
+  Die Börsenpreise sind öffentlich und lassen sich nachtragen.
+* Eine Stunde fehlt ganz (Zählersprung).
+* Der Verlauf von Akku und Netz zeigt, was die Sigenergy-KI wirklich gemacht hat. Wer eine eigene Steuerung testen will,
+  nimmt `pv_kwh`, `verbrauch_kwh` und die Preise und lässt den eigenen Akku darüber laufen (40,3 kWh, 5–95 %, 12 kW laden,
+  13 kW entladen) und vergleicht mit `netzbezug_kwh` und `einspeisung_kwh`.
+* Nutzung frei, auch für KI-Auswertungen. Über einen Hinweis auf dieses Projekt und eure Ergebnisse als Issue freue ich mich.
+
 ## Mitreden
 
 Vorschläge und Widerspruch sind ausdrücklich erwünscht, am liebsten als Issue oder Diskussion hier im Projekt:
